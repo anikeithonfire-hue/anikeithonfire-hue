@@ -6,7 +6,7 @@ That's pretty much what ties my projects together. I work with sensor signals, p
 
 ## A few things you can try
 
-**[LoopBench](https://github.com/anikeithonfire-hue/loopbench)** · Open it in a browser, set the integral time to 3 seconds and save a baseline. Now switch off anti-windup. Watch how long the controller output stays at 100 even after the process starts catching up.
+**[LoopBench](https://github.com/anikeithonfire-hue/loopbench)** · [Run the simulator](https://anikeithonfire-hue.github.io/loopbench/), set the integral time to 3 seconds and save a baseline. Now switch off anti-windup. Watch how long the controller output stays at 100 even after the process starts catching up.
 
 **[OrderTrace](https://github.com/anikeithonfire-hue/ordertrace)** · If a motor speeds up, its vibration peaks move. I compared a neural network and logistic regression on simulated signals. The interesting part was how much the results changed when the RPM reading was slightly off.
 
