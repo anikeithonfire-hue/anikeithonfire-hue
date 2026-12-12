@@ -1,15 +1,19 @@
-# Hi, I'm Anikeith
+[![Anikeith, instrumentation engineer. LoopBench simulation showing 15.1% overshoot with anti-windup and 51.8% without.](response.svg)](https://anikeithonfire-hue.github.io/loopbench/#windup)
 
-I'm an instrumentation engineer. Give me a transmitter that's reading a little high and the first thing I want to know is whether the process actually changed. Then I'd like to know when we last calibrated it.
+If a transmitter is reading high, my first question is whether the process actually changed. My second is when we last calibrated it.
 
-That's pretty much what ties my projects together. I work with sensor signals, process control and machine learning. I like being able to change one thing in a simulation and see what happens to the graph.
+I'm Anikeith, an instrumentation engineer. I like taking a question like that and building something I can test.
 
-## A few things you can try
+### Try the experiment above
 
-**[LoopBench](https://github.com/anikeithonfire-hue/loopbench)** · [Run the simulator](https://anikeithonfire-hue.github.io/loopbench/), set the integral time to 3 seconds and save a baseline. Now switch off anti-windup. Watch how long the controller output stays at 100 even after the process starts catching up.
+**[Open LoopBench with both curves plotted ↗](https://anikeithonfire-hue.github.io/loopbench/#windup)** · [Source code](https://github.com/anikeithonfire-hue/loopbench)
 
-**[OrderTrace](https://github.com/anikeithonfire-hue/ordertrace)** · If a motor speeds up, its vibration peaks move. I compared a neural network and logistic regression on simulated signals. The interesting part was how much the results changed when the RPM reading was slightly off.
+The controller output has already hit 100%. What happens if the integral term keeps growing? In this simulation, overshoot reaches **51.8%**. Switching on anti-windup brings it down to **15.1%**. Try changing the dead time and see how the gap changes.
 
-**[CalLedger](https://github.com/anikeithonfire-hue/cal-ledger)** · A 4–20 mA transmitter can give different readings at the same point depending on whether you approached it from above or below. This SQL project keeps both readings and shows which instruments need another look.
+### What else I'm working on
 
-I also have a [CSTR digital twin](https://github.com/anikeithonfire-hue/cstr-digital-twin) where you can inject a fault into a simulated reactor and follow the temperature response.
+| Project | The question behind it | Tools |
+| --- | --- | --- |
+| [OrderTrace](https://github.com/anikeithonfire-hue/ordertrace) | Can a vibration classifier recognise the same fault when a motor speeds up? I tested what happens when the RPM reading is 8% off. | Python, FFT, neural networks |
+| [CalLedger](https://github.com/anikeithonfire-hue/cal-ledger) | A transmitter reads 12.03 mA on the way up and 12.02 mA on the way down. What gets lost if I store only the average? | SQLite, Python |
+| [CSTR digital twin](https://github.com/anikeithonfire-hue/cstr-digital-twin) | If cooling changes in a simulated reactor, how does the temperature respond? You can inject a fault and watch it happen. | Python, PID, Kalman filtering |
